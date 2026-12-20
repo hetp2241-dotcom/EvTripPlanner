@@ -1,0 +1,31 @@
+name,operator,lat,lon,max_kw,price_inr_per_kwh,source,power_assumed,fetched_at
+PowerUP charger,PowerUP,18.567214,73.7719864,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Tata power charger,Tata power,18.6111535,73.7831554,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Bolt charger,Bolt,18.5095633,73.8147009,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Ather Energy charger,Ather Energy,18.4844962,73.8496753,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Ather Energy charger,Ather Energy,18.5189771,73.8304638,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Tata charger,Tata,18.5536336,73.806562,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Tata Power,Tata Power,18.9561767,73.1627884,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Go Ego charger,Go Ego,18.5788787,73.7624887,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Shell charger,Shell,18.5857278,73.7817517,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+goEgo Charging Station charger,goEgo Charging Station,18.6170757,73.7673099,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Tata power charger,Tata power,18.5998693,73.7548665,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Tata power charger,Tata power,18.5995979,73.7548745,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Ather Energy charger,Ather Energy,18.5887644,73.7827295,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+GoEgo charger,GoEgo,18.5906635,73.7457888,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Jio pulse charger,Jio pulse,18.5638072,73.8068573,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Tata Power charger,Tata Power,18.5897559,73.7381716,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Westend Mall charger,Westend Mall,18.5623306,73.8069355,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Unknown operator charger,Unknown operator,18.6347952,73.7990514,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+EV Dock charger,EV Dock,18.5857921,73.734433,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Shell charger,Shell,18.5907601,73.7410354,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Bijlify charger,Bijlify,18.5781719,73.7368921,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Statiq charger,Statiq,18.5638929,73.8070465,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Bijlify charger,Bijlify,18.5228186,73.8410529,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Unknown operator charger,Unknown operator,18.5912547,73.7488124,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Unknown operator charger,Unknown operator,18.5882782,73.784882,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Tata Power charger,Tata Power,18.6165794,73.7476226,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Tata Power charger,Tata Power,18.6234031,73.7454767,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Unknown operator charger,Unknown operator,18.5994671,73.7807696,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Unknown operator charger,Unknown operator,18.5807735,73.8158088,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19
+Unknown operator charger,Unknown operator,18.5794696,73.73858,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-19

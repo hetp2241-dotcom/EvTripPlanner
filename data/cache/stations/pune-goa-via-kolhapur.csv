@@ -1,0 +1,9 @@
+name,operator,lat,lon,max_kw,price_inr_per_kwh,source,power_assumed,fetched_at
+Unknown operator charger,Unknown operator,18.496101,73.8088593,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Tata Power charger,Tata Power,17.273827,74.1802556,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Bolt charger,Bolt,18.5095633,73.8147009,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Ather Energy charger,Ather Energy,18.4844962,73.8496753,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Ather Energy charger,Ather Energy,18.5189771,73.8304638,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+ChargeZone charger,ChargeZone,17.6377006,74.0123809,21.0,18.0,OpenStreetMap (live Overpass query),False,2026-12-18
+Bijlify charger,Bijlify,18.5228186,73.8410529,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Gogate Plaza,Tata Power,15.9287213,74.5291412,21.0,18.0,OpenStreetMap (live Overpass query),False,2026-12-18

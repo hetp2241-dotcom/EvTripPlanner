@@ -1,0 +1,11 @@
+{
+  "name": "mumbai-ahmedabad",
+  "origin": "Mumbai, Maharashtra, India",
+  "destination": "Ahmedabad, Gujarat, India",
+  "osrm_distance_km": 516.5027,
+  "osrm_freeflow_min": 387.8816666666667,
+  "elevation_source": "Open-Meteo / Copernicus DEM GLO-90",
+  "routing_source": "OSRM (OpenStreetMap)",
+  "limit_coverage": 0.11913851611908068,
+  "notes": ""
+}

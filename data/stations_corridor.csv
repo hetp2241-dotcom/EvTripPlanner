@@ -1,0 +1,13 @@
+name,operator,town_query,max_kw,price_inr_per_kwh,power_note,source
+Shirwal NH48 Pandharpur Phata,ChargeZone,"Shirwal, Pune, Maharashtra",60,22.0,"2x CCS 60 kW (listing)",kazam.energy Pune-Goa corridor listing
+Satara Shendre NH-4,Tata Power,"Satara, Maharashtra, India",30,22.0,"Shendre NH-4 site; power unstated; 30 kW assumed",kazam.energy Pune-Goa corridor listing
+Karad The Fern Residency NH-4,Magenta ChargeGrid,"Karad, Maharashtra, India",50,22.0,"CHAdeMO 50 / CCS 50 / Type2 22 kW (listing)",kazam.energy Pune-Goa corridor listing
+Kolhapur Shiroli MIDC,Tata Power,"Shiroli, Kolhapur, Maharashtra, India",25,22.0,"CCS 25 kW (listing)",kazam.energy Pune-Goa corridor listing
+Kolhapur Kawala Naka City Mall,E Fill,"Kolhapur, Maharashtra, India",60,22.0,"Kawala Naka site; 2x CCS 60 kW (listing)",kazam.energy Pune-Goa corridor listing
+Kagal MIDC NH-48,Multi-operator,"Kagal, Maharashtra, India",50,22.0,"30-60 kW range per directory; 50 kW assumed",ekolhapur.com NH-48 directory
+Belagavi Manickbag Udyambag,Tata Power,"Belagavi, Karnataka, India",30,22.0,"power unstated; 30 kW assumed",cardekho.com Belgaum listing
+Belagavi Kakati NH-4,Hotel-host operator,"Kakati, Belagavi, India",60,22.0,"power unstated; 60 kW assumed",allaboutbelgaum.com
+Gadhinglaj Hotel Prarthana,Jio-bp Pulse,"Gadhinglaj, Maharashtra, India",30,22.0,"30 kW (listing)",kazam.energy Pune-Goa corridor listing
+Hathkhamba Goa Road,Bijlify,"Hathkhamba, Maharashtra, India",50,22.0,"CCS 50 kW (listing)",kazam.energy Pune-Goa corridor listing
+Sawantwadi,Zeon,"Sawantwadi, Maharashtra, India",60,22.0,"power unstated; 60 kW assumed",kazam.energy Pune-Goa corridor listing
+Mapusa EESL,EESL,"Mapusa, Goa, India",50,22.0,"power unstated; 50 kW assumed",kazam.energy Pune-Goa corridor listing

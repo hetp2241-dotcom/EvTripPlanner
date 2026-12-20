@@ -1,0 +1,11 @@
+{
+  "name": "pune-nashik",
+  "origin": "Pune, Maharashtra, India",
+  "destination": "Nashik, Maharashtra, India",
+  "osrm_distance_km": 215.2396,
+  "osrm_freeflow_min": 168.505,
+  "elevation_source": "Open-Meteo / Copernicus DEM GLO-90",
+  "routing_source": "OSRM (OpenStreetMap)",
+  "limit_coverage": 0.16294787519674103,
+  "notes": ""
+}

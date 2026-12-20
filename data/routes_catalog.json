@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "note": "Preset routes shipped with the website. cache_name refers to the bundled route tables in data/routes/ (real OSRM + Copernicus-DEM + OSM data captured at build time).",
+  "presets": [
+    {
+      "id": "pune_mumbai",
+      "label": "Pune to Mumbai",
+      "region": "NH48 Expressway | ~149 km | core demo",
+      "origin": "Pune, Maharashtra, India",
+      "destination": "Mumbai, Maharashtra, India",
+      "via": [],
+      "cache_name": "pune-mumbai",
+      "tag": "core"
+    },
+    {
+      "id": "mumbai_pune",
+      "label": "Mumbai to Pune",
+      "region": "NH48 Expressway | ~150 km | climbing leg",
+      "origin": "Mumbai, Maharashtra, India",
+      "destination": "Pune, Maharashtra, India",
+      "via": [],
+      "cache_name": "mumbai-pune",
+      "tag": "core"
+    },
+    {
+      "id": "pune_goa",
+      "label": "Pune to Goa (via Kolhapur)",
+      "region": "NH48 corridor | ~470 km | charging-optimization demo",
+      "origin": "Pune, Maharashtra, India",
+      "destination": "Goa, India",
+      "via": ["Kolhapur, Maharashtra, India"],
+      "cache_name": "pune-goa-via-kolhapur",
+      "tag": "long"
+    },
+    {
+      "id": "pune_nashik",
+      "label": "Pune to Nashik",
+      "region": "Wine capital route | ~210 km | ghat descent",
+      "origin": "Pune, Maharashtra, India",
+      "destination": "Nashik, Maharashtra, India",
+      "via": [],
+      "cache_name": "pune-nashik",
+      "tag": "medium"
+    },
+    {
+      "id": "mumbai_ahmedabad",
+      "label": "Mumbai to Ahmedabad",
+      "region": "NH48 Gujarat corridor | ~530 km | charging demo",
+      "origin": "Mumbai, Maharashtra, India",
+      "destination": "Ahmedabad, Gujarat, India",
+      "via": ["Vapi, Gujarat, India", "Vadodara, Gujarat, India"],
+      "cache_name": "mumbai-ahmedabad",
+      "tag": "long"
+    }
+  ]
+}

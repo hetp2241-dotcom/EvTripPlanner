@@ -1,0 +1,21 @@
+# ============================================================
+# EV Trip Planner - Full Website  (Python dependencies)
+# Install with:  pip install -r requirements.txt
+# Python 3.10 or newer required.
+# ============================================================
+
+# --- Web backend (API server) ---
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.29,<1.0
+pydantic>=2.6
+
+# --- Simulation core (real physics / map-data pipeline) ---
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+requests>=2.31
+truststore>=0.10.4,<1.0
+
+# --- Offline CLI pipeline extras (optional figures + static dashboard) ---
+matplotlib>=3.7
+plotly>=5.18

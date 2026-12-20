@@ -1,0 +1,11 @@
+{
+  "name": "pune_goa",
+  "origin": "Pune, Maharashtra, India",
+  "destination": "Goa, India",
+  "osrm_distance_km": 469.463,
+  "osrm_freeflow_min": 395.86333333333334,
+  "elevation_source": "Open-Meteo / Copernicus DEM GLO-90",
+  "routing_source": "OSRM (OpenStreetMap)",
+  "limit_coverage": 0.23901052274270196,
+  "notes": ""
+}

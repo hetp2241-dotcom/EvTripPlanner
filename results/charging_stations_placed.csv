@@ -1,0 +1,8 @@
+name,operator,lat,lon,max_kw,price_inr_per_kwh,source,power_assumed,s_km,off_route_m
+Shirwal NH48 Pandharpur Phata,ChargeZone,18.1497532,73.8502522,60,22.0,kazam.energy Pune-Goa corridor listing,False,41.39,11039.830114156017
+Karad The Fern Residency NH-4,Magenta ChargeGrid,17.2852127,74.1822147,50,22.0,kazam.energy Pune-Goa corridor listing,False,161.44,1095.0409380475635
+Kolhapur Kawala Naka City Mall,E Fill,16.7028412,74.2405329,60,22.0,kazam.energy Pune-Goa corridor listing,False,233.99,3.9582169161811533
+Kagal MIDC NH-48,Multi-operator,16.5750891,74.3152571,50,22.0,ekolhapur.com NH-48 directory,False,252.77,271.16891691522056
+Gadhinglaj Hotel Prarthana,Jio-bp Pulse,16.1409008,74.4036933,30,22.0,kazam.energy Pune-Goa corridor listing,False,311.41,12026.968130220685
+Belagavi Kakati NH-4,Hotel-host operator,15.9326725,74.5255528,60,22.0,allaboutbelgaum.com,False,336.41,126.94726002364258
+Mapusa EESL,EESL,15.590853,73.8102146,50,22.0,kazam.energy Pune-Goa corridor listing,False,429.42,21275.208612934814

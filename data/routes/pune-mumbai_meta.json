@@ -1,0 +1,11 @@
+{
+  "name": "pune_mumbai",
+  "origin": "Pune, Maharashtra, India",
+  "destination": "Mumbai, Maharashtra, India",
+  "osrm_distance_km": 148.7265,
+  "osrm_freeflow_min": 122.69666666666667,
+  "elevation_source": "Open-Meteo / Copernicus DEM GLO-90",
+  "routing_source": "OSRM (OpenStreetMap)",
+  "limit_coverage": 0.1812265163714439,
+  "notes": ""
+}

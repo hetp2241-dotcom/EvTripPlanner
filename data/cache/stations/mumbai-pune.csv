@@ -1,0 +1,6 @@
+name,operator,lat,lon,max_kw,price_inr_per_kwh,source,power_assumed,fetched_at
+PowerGrid Charging Station,PowerGrid,19.0245243,73.0135121,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Tata Power,Tata Power,18.9561767,73.1627884,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Mahavitaran charger,Mahavitaran,19.0671494,73.0075344,11.0,12.0,OpenStreetMap (live Overpass query),False,2026-12-18
+Tata Power charger,Tata Power,18.6165794,73.7476226,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Tata Power charger,Tata Power,18.6234031,73.7454767,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18

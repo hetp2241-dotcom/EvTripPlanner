@@ -1,0 +1,11 @@
+{
+  "name": "nashik-maharashtra-india-shirdi-maharashtra-india-bf0b641a",
+  "origin": "Nashik, Maharashtra, India",
+  "destination": "Shirdi, Maharashtra, India",
+  "osrm_distance_km": 92.8978,
+  "osrm_freeflow_min": 66.95333333333333,
+  "elevation_source": "Open-Meteo / Copernicus DEM GLO-90",
+  "routing_source": "OSRM (OpenStreetMap)",
+  "limit_coverage": 0.0010748065348237317,
+  "notes": ""
+}

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV Trip Planner - Real-Map BEV Simulation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2334e39b' d='M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="css/styles.css?v=power-chart-mobile-1">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path fill="currentColor" d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>EV Trip Planner</h1>
+      <p>Real-map BEV simulation &middot; open data, no API keys</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="status-pill" id="apiStatus"><i class="dot"></i><span>connecting&hellip;</span></span>
+    <button class="btn ghost" id="aboutBtn">About &amp; methodology</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ======================= CONTROL PANEL ======================= -->
+  <aside class="controls" id="controlsPanel">
+
+    <section class="card">
+      <h2 class="card-title">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+        Route
+      </h2>
+      <label class="field-label" for="routeSel">Preset corridor</label>
+      <select id="routeSel" class="input"></select>
+
+      <div id="customFields" class="custom-fields hidden">
+        <label class="field-label" for="originInput">From</label>
+        <div class="ac-wrap">
+          <input id="originInput" class="input" placeholder="e.g. Jaipur, Rajasthan" autocomplete="off">
+          <div class="autocomplete hidden" id="originAc"></div>
+        </div>
+        <label class="field-label" for="destInput">To</label>
+        <div class="ac-wrap">
+          <input id="destInput" class="input" placeholder="e.g. Udaipur, Rajasthan" autocomplete="off">
+          <div class="autocomplete hidden" id="destAc"></div>
+        </div>
+        <label class="field-label" for="viaInput">Via <span class="opt">(optional waypoint)</span></label>
+        <input id="viaInput" class="input" placeholder="e.g. Kolhapur, Maharashtra" autocomplete="off">
+      </div>
+
+      <button class="btn ghost small-btn" id="swapBtn" title="Reverse the route">
+        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M6.99 11 3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 17V9z"/></svg>
+        Reverse direction
+      </button>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 4 4 20h16L12 4zm0 4.5 4.5 9h-9l4.5-9z"/></svg>
+        Driving style
+      </h2>
+      <div class="segmented" id="modeSeg" role="tablist">
+        <button data-mode="Eco" class="seg active">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M6.05 8.05a7 7 0 0 0 0 9.9C7 19 9 19.6 12 19.6s5-.6 5.95-1.65a7 7 0 0 0 0-9.9C14.5 4.6 9.5 4.6 6.05 8.05z" opacity=".35"/><path fill="currentColor" d="M17.66 7.93 12 2 6.34 7.93a8 8 0 1 0 11.32 0zM12 19a5 5 0 0 1-3.54-8.54L12 6.49l3.54 3.97A5 5 0 0 1 12 19z"/></svg>
+          Eco
+        </button>
+        <button data-mode="Normal" class="seg">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 4a9 9 0 0 0-9 9 8.96 8.96 0 0 0 2.3 6h13.4a8.96 8.96 0 0 0 2.3-6 9 9 0 0 0-9-9zm0 3 4 6h-8l4-6z"/></svg>
+          Normal
+        </button>
+        <button data-mode="Sport" class="seg">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M14.4 2 6 13.2h5.1L9.5 22 18 10h-5.1L14.4 2z"/></svg>
+          Sport
+        </button>
+      </div>
+      <p class="hint" id="modeHint"></p>
+
+      <label class="field-label" for="trafficSel">Traffic scenario</label>
+      <select id="trafficSel" class="input">
+        <option value="offpeak">Off-peak (mid-day)</option>
+        <option value="evening_peak">Evening peak (17:00-20:00)</option>
+      </select>
+
+      <label class="field-label" for="socRange">Start battery SOC <output id="socOut">95%</output></label>
+      <input type="range" id="socRange" min="30" max="100" step="1" value="95">
+
+      <label class="check">
+        <input type="checkbox" id="optCharge" checked>
+        <span>Optimize charging stops (dynamic programming)</span>
+      </label>
+
+      <details class="advanced">
+        <summary>Advanced</summary>
+        <label class="check">
+          <input type="checkbox" id="refreshData">
+          <span>Re-download map data (OSRM / DEM / OSM)</span>
+        </label>
+      </details>
+    </section>
+
+    <button class="btn primary big" id="runBtn">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+      <span id="runBtnLabel">Run simulation</span>
+    </button>
+    <p class="hint tiny center">Live open data: OSRM &middot; Open-Meteo DEM (Copernicus) &middot; OSM Overpass &middot; Nominatim</p>
+
+    <section class="card vehicle-card">
+      <h2 class="card-title">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16 7V5h-2V3h-4v2H8v2H4v10h2a3 3 0 0 0 6 0h0a3 3 0 0 0 6 0h2V7h-4zm-8 9.5A1.5 1.5 0 1 1 9.5 15 1.5 1.5 0 0 1 8 16.5zm8 0a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5zM18 12H6V9h12v3z"/></svg>
+        Vehicle
+      </h2>
+      <div class="spec-grid" id="vehicleSpecs">
+        <div class="spec-skeleton"></div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ======================= RESULTS AREA ======================= -->
+  <section class="results" id="resultsArea">
+
+    <!-- empty / hero -->
+    <div class="empty-state" id="emptyState">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" width="46" height="46"><path fill="currentColor" d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+      </div>
+      <h2>Plan an electric trip on real map data</h2>
+      <p>Pick a corridor (or type any two cities), choose a driving style and run a
+         physics-based simulation: driving cycle, battery SOC, energy cost and
+         dynamic-programming charge-stop optimization.</p>
+      <div class="quick-runs" id="quickRuns"></div>
+    </div>
+
+    <!-- loading -->
+    <div class="loading-state hidden" id="loadingState">
+      <div class="loader">
+        <svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+      </div>
+      <h2 id="loadStage">Starting simulation&hellip;</h2>
+      <p class="hint" id="loadHint">Backward-kinematic BEV model on real map features.</p>
+      <div class="progress-track"><div class="progress-fill" id="loadBar"></div></div>
+      <p class="hint tiny" id="loadElapsed">0 s elapsed &middot; first custom routes fetch live data and can take 1-2 min</p>
+    </div>
+
+    <!-- error -->
+    <div class="error-state hidden" id="errorState">
+      <div class="error-icon">!</div>
+      <h2 id="errorTitle">Simulation failed</h2>
+      <p id="errorMessage"></p>
+      <p class="hint tiny" id="errorDetail"></p>
+      <button class="btn primary" id="retryBtn">Try again</button>
+    </div>
+
+    <!-- dashboard -->
+    <div class="dashboard hidden" id="dashboard">
+      <div class="result-head">
+        <div>
+          <h2 id="routeTitle">Route</h2>
+          <p class="hint" id="routeSub"></p>
+        </div>
+        <div class="result-badges" id="routeBadges"></div>
+      </div>
+
+      <section class="card route-options-card hidden" id="routeOptionsCard">
+        <h2 class="card-title">TomTom live-traffic route comparison</h2>
+        <p class="hint tiny">Routes are ranked by live TomTom travel time plus EV energy cost, using the planner’s ₹400/hour value-of-time setting. Energy uses this project’s generic EV model and a route-wide traffic factor; route-specific charging availability is calculated after the route is selected.</p>
+        <div class="table-wrap"><table class="data-table" id="routeOptionsTable"></table></div>
+      </section>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="card map-card">
+        <h2 class="card-title">Route &amp; charging stations</h2>
+        <div id="map" class="map-box"></div>
+        <div class="map-legend" id="mapLegend"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Elevation profile <span class="chips" id="elevChips"></span></h2>
+        <div id="elevChart" class="chart tall"></div>
+      </div>
+
+      <div class="chart-row">
+        <div class="card">
+          <h2 class="card-title">Battery SOC &amp; charging plan <span class="chips" id="socChips"></span></h2>
+          <div id="socChart" class="chart tall"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Driving cycle <span class="chips" id="speedChips"></span></h2>
+          <div id="speedChart" class="chart"></div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="card" id="powerCard">
+          <h2 class="card-title">Battery power flow <span class="chips" id="powerChips"></span></h2>
+          <div class="power-legend" id="powerLegend" aria-label="Battery power chart legend"></div>
+          <div id="powerChart" class="chart"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Driving modes compared</h2>
+          <div id="modeBar" class="chart small"></div>
+          <div id="modeTable"></div>
+        </div>
+      </div>
+
+      <div class="card" id="chargingCard">
+        <h2 class="card-title">Charging optimizer <span class="chips" id="chargeChips"></span></h2>
+        <div id="chargingBody"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Charging stations on this corridor <span class="chips" id="stationChips"></span></h2>
+        <p class="hint tiny" id="stationsNote"></p>
+        <div class="table-wrap"><table id="stationsTable" class="data-table"></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>EV Trip Planner</strong> - simulation-based trip planning for battery electric vehicles using
+     real-time open map data. Physics: backward-kinematic longitudinal BEV model (PMSM loss model, NMC
+     battery OCV/resistance, regen blending, DC fast-charge taper). Data: OSRM routing, Open-Meteo /
+     Copernicus DEM GLO-90 elevation, OpenStreetMap maxspeed + charging stations, Nominatim geocoding,
+     operator-directory corridor listings. A MATLAB/Simulink implementation ships in the
+     <code>matlab/</code> folder of this project.</p>
+  <p class="tiny">Planning aid for education and analysis - not a navigation product. Verify real-time
+     charger availability before driving. Map data (c) OpenStreetMap contributors.</p>
+</footer>
+
+<!-- about modal -->
+<div class="modal hidden" id="aboutModal">
+  <div class="modal-card">
+    <button class="modal-close" id="aboutClose">&times;</button>
+    <h2>About &amp; methodology</h2>
+    <div class="modal-body">
+      <h3>Pipeline</h3>
+      <ol>
+        <li><strong>Map data (live, open):</strong> OSRM public server routes the corridor;
+            Nominatim geocodes places; Open-Meteo (Copernicus DEM GLO-90) samples elevation;
+            Overpass fetches OSM <code>maxspeed</code> tags and live charging stations.</li>
+        <li><strong>Driving cycle:</strong> speed limits &times; traffic multipliers, curvature-based
+            corner speeds, backward feasibility pass, forward powertrain-limited acceleration pass,
+            urban signal stops per congestion scenario.</li>
+        <li><strong>BEV simulation:</strong> wheel force (aero + rolling + grade + inertia) &rarr; PMSM
+            torque/loss model &rarr; inverter &rarr; NMC pack (OCV curve, SOC-dependent resistance) &rarr;
+            SOC integration; regen limited by motor envelope and SOC taper with mode brake blending.</li>
+        <li><strong>Charging optimization:</strong> greedy baseline (drive to reserve, charge to 80%)
+            vs. dynamic programming over an SOC grid with the DC taper curve; objective balances
+            charge minutes and rupees (value of time &#8377;400/h).</li>
+      </ol>
+      <h3>Key assumptions</h3>
+      <table class="data-table">
+        <tr><th>Parameter</th><th>Value</th><th>Basis</th></tr>
+        <tr><td>Vehicle</td><td>Generic mid-size BEV (C-segment SUV class)</td><td>public engineering values</td></tr>
+        <tr><td>Battery</td><td>60 kWh gross / 57.6 kWh usable, NMC 400 V</td><td>class-typical</td></tr>
+        <tr><td>Motor</td><td>160 kW / 310 Nm PMSM, SiC inverter</td><td>class-typical</td></tr>
+        <tr><td>Mass</td><td>1900 kg test mass</td><td>kerb + occupants</td></tr>
+        <tr><td>Tariffs</td><td>&#8377;8/kWh home, &#8377;22/kWh highway DC</td><td>India typical</td></tr>
+        <tr><td>HVAC</td><td>1.0 / 1.8 / 2.2 kW by mode (30 &deg;C day)</td><td>documented assumption</td></tr>
+      </table>
+      <h3>Offline MATLAB / Simulink implementation</h3>
+      <p>The <code>matlab/</code> folder contains the full MATLAB workflow (route fetch, cycle build,
+         <code>simulateBEV</code>, mode comparison, DP charging optimizer, uifigure app) plus
+         <code>exportSimulinkCycle.m</code> which writes a <code>.mat</code> timeseries ready for
+         Simulink's <strong>Driving Cycle Source</strong> block. See <code>SETUP.md</code> section 15
+         and <code>docs/simulink_integration.md</code>.</p>
+      <p class="tiny">Planning aid for education and analysis - not a navigation product.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script src="vendor/plotly.min.js"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="js/api.js"></script>
+<script src="js/charts.js?v=power-chart-mobile-1"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js?v=power-chart-mobile-1"></script>
+</body>
+</html>

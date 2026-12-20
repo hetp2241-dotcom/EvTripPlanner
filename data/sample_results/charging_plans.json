@@ -1,0 +1,44 @@
+{
+  "baseline": {
+    "feasible": true,
+    "stops": [
+      {
+        "name": "Gadhinglaj Hotel Prarthana",
+        "operator": "Jio-bp Pulse",
+        "s_km": 311.41,
+        "arrive_soc": 0.13113885779185386,
+        "depart_soc": 0.8,
+        "minutes": 82.05280358237847,
+        "grid_kwh": 40.55410714862025,
+        "cost_inr": 892.1903572696455,
+        "power_kw": 30.0
+      }
+    ],
+    "charge_min": 82.05280358237847,
+    "cost_inr": 892.1903572696455,
+    "soc_end": 0.35595640205342594,
+    "note": "drive-to-reserve, charge to 80 %"
+  },
+  "optimized": {
+    "feasible": true,
+    "objective": "balanced",
+    "stops": [
+      {
+        "name": "Kolhapur Kawala Naka City Mall",
+        "operator": "E Fill",
+        "s_km": 233.99,
+        "arrive_soc": 0.35,
+        "depart_soc": 0.75,
+        "minutes": 28.04,
+        "grid_kwh": 24.252631578947362,
+        "cost_inr": 533.557894736842,
+        "power_kw": 60.0
+      }
+    ],
+    "charge_min": 28.04,
+    "drive_min": 511.06666666666666,
+    "total_min": 539.1066666666667,
+    "cost_inr": 533.557894736842,
+    "soc_end": 0.0980148715731124
+  }
+}

@@ -1,0 +1,14 @@
+name,operator,lat,lon,max_kw,price_inr_per_kwh,source,power_assumed,fetched_at
+Sai Krupa,Nikol EV,19.3480213,74.2068907,20.0,18.0,OpenStreetMap (live Overpass query),False,2026-12-18
+Laxmi Refreshments charger,Laxmi Refreshments,19.3166356,74.1749919,23.0,18.0,OpenStreetMap (live Overpass query),False,2026-12-18
+Shridha charger,Shridha,18.9913873,73.9427761,18.0,12.0,OpenStreetMap (live Overpass query),False,2026-12-18
+Bolt charger,Bolt,18.5095633,73.8147009,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Ather Energy charger,Ather Energy,18.4844962,73.8496753,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Ather Energy charger,Ather Energy,18.5189771,73.8304638,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Tata charger,Tata,18.5536336,73.806562,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Jio pulse charger,Jio pulse,18.5638072,73.8068573,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Westend Mall charger,Westend Mall,18.5623306,73.8069355,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Statiq charger,Statiq,18.5638929,73.8070465,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Bijlify charger,Bijlify,18.5228186,73.8410529,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+VDYUT Sinnar,VDYUT Energy,19.786388,74.070314,160.0,22.0,OpenStreetMap (live Overpass query),False,2026-12-18
+Unknown operator charger,Unknown operator,18.5807735,73.8158088,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18

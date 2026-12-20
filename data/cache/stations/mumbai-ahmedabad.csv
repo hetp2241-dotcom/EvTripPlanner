@@ -1,0 +1,5 @@
+name,operator,lat,lon,max_kw,price_inr_per_kwh,source,power_assumed,fetched_at
+Tata power charger,Tata power,19.1597944,72.858293,21.0,18.0,OpenStreetMap (live Overpass query),False,2026-12-18
+Honda charger,Honda,19.146307,72.8336534,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+Unknown operator charger,Unknown operator,19.1302336,72.8314106,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
+ChargeZone charger,ChargeZone,22.3247522,73.17047,30.0,18.0,OpenStreetMap (live Overpass query),True,2026-12-18
